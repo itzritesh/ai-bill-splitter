@@ -1,0 +1,17 @@
+{
+  "name": "ai-bill-splitter",
+  "version": "1.0.0",
+  "description": "AI Bill Splitter & Group Expense Manager",
+  "scripts": {
+    "postinstall": "npm install --prefix client && npm install --prefix server",
+    "dev": "concurrently \"npm run dev --prefix client\" \"npm start --prefix server\"",
+    "start": "npm start --prefix server",
+    "client": "npm run dev --prefix client",
+    "server": "npm start --prefix server",
+    "seed": "npm run seed --prefix server"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
