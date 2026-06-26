@@ -70,10 +70,21 @@ app.use('/api/settlement', settlementRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/ai', aiRoutes);
 
-// Base route
-app.get('/', (req, res) => {
-  res.send('AI Bill Splitter API is running...');
-});
+// Serve static frontend assets in production
+const clientBuildPath = path.join(__dirname, '../client/dist');
+if (fs.existsSync(clientBuildPath)) {
+  app.use(express.static(clientBuildPath));
+  
+  // Any route that doesn't match API endpoints should serve index.html
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(clientBuildPath, 'index.html'));
+  });
+} else {
+  // Base route in development or if build is missing
+  app.get('/', (req, res) => {
+    res.send('AI Bill Splitter API is running...');
+  });
+}
 
 // Error handling middleware
 app.use((err, req, res, next) => {
